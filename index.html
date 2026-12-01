@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>لغتي | الصف السادس</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --surface: #fff;
+      --surface-soft: #f0f5f4;
+      --text: #192b3a;
+      --muted: #71808d;
+      --line: #e7edf0;
+      --primary: #087f72;
+      --primary-dark: #06665c;
+      --primary-soft: #e1f3ef;
+      --accent: #f2ad50;
+      --shadow: 0 16px 42px rgba(28, 54, 68, .08);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111b22;
+      --surface: #1b2932;
+      --surface-soft: #243a40;
+      --text: #edf4f4;
+      --muted: #a4b4ba;
+      --line: #30424a;
+      --primary: #53c5b2;
+      --primary-dark: #71d7c6;
+      --primary-soft: #203d3d;
+      --accent: #f2ad50;
+      --shadow: 0 16px 42px rgba(0, 0, 0, .2);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+      transition: background .2s, color .2s;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .topbar-inner { height: 76px; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; color: var(--text); text-decoration: none; font-weight: 800; font-size: 19px; }
+    .brand > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .brand-mark {
+      display: grid; place-items: center; width: 43px; height: 43px;
+      border-radius: 14px; color: white; background: var(--primary); font-size: 22px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button, .outline-button {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      border-radius: 12px; min-height: 42px; padding: 8px 14px;
+    }
+    .icon-button:hover, .outline-button:hover { border-color: var(--primary); }
+    .account-button { display: flex; align-items: center; gap: 8px; }
+    .account-button #accountLabel { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hero {
+      margin-top: 34px; min-height: 300px; border-radius: 28px; overflow: hidden;
+      color: white; padding: 42px 48px; display: flex; align-items: center;
+      background: radial-gradient(circle at 12% 20%, rgba(255,255,255,.16) 0 7%, transparent 7.3%),
+        radial-gradient(circle at 86% 90%, rgba(255,255,255,.12) 0 16%, transparent 16.3%),
+        linear-gradient(115deg, #075f59, #0c9b82);
+      position: relative;
+    }
+    .hero:after { content: "أ ب"; position: absolute; left: 7%; top: -50px; font-size: 210px; font-weight: 800; opacity: .08; transform: rotate(-12deg); }
+    .hero-copy { max-width: 650px; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; gap: 7px; align-items: center; background: rgba(255,255,255,.16); border-radius: 30px; padding: 5px 13px; font-size: 13px; }
+    h1 { margin: 15px 0 8px; font-size: clamp(29px, 4vw, 43px); line-height: 1.35; }
+    .hero p { margin: 0; max-width: 580px; color: rgba(255,255,255,.86); font-size: 16px; }
+    .hero-button { display: inline-flex; margin-top: 23px; padding: 10px 19px; border-radius: 12px; border: 0; color: #075f59; background: white; font-weight: 700; }
+    .content-panel { margin-top: 34px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+    .content-panel h2 { margin: 0 0 3px; font-size: 22px; }
+    .panel-intro { margin: 0 0 19px; color: var(--muted); font-size: 14px; }
+    .curriculum-panel { margin-top: 34px; }
+    .source-note { margin: 8px 0 18px; color: var(--muted); font-size: 13px; }
+    .source-note a { color: var(--primary); font-weight: 700; }
+    .semester-filters, .quiz-filters { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .semester-filter, .quiz-filters select {
+      min-height: 40px; padding: 7px 13px; border: 1px solid var(--line);
+      border-radius: 11px; background: var(--surface); color: var(--text);
+    }
+    .semester-filter[aria-pressed="true"] { color: white; background: var(--primary); border-color: var(--primary); }
+    .unit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+    .unit-card {
+      display: block; width: 100%; min-height: 116px; padding: 16px;
+      border: 1px solid var(--line); border-radius: 15px; text-align: right;
+      background: var(--surface); color: var(--text); transition: border-color .18s, transform .18s;
+    }
+    .unit-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .unit-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .unit-card strong { font-size: 15px; }
+    .unit-card small { display: block; margin-top: 7px; color: var(--muted); font-size: 13px; }
+    .unit-badge { border-radius: 20px; padding: 3px 9px; background: var(--primary-soft); color: var(--primary); font-size: 12px; white-space: nowrap; }
+    .quiz-filters { margin: 18px 0 12px; }
+    .quiz-filters label { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+    .quiz-status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; color: var(--muted); font-size: 13px; }
+    .quiz { margin-top: 34px; }
+    .quiz-box { border: 1px solid var(--line); background: var(--surface); border-radius: 20px; padding: 25px; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .quiz-top h2 { margin: 0; font-size: 21px; }
+    .question-count { color: var(--muted); font-size: 13px; }
+    .question { font-size: 18px; font-weight: 700; margin: 19px 0 13px; }
+    .answers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .answer {
+      background: var(--bg); color: var(--text); text-align: right; border: 1px solid var(--line);
+      border-radius: 12px; padding: 11px 14px;
+    }
+    .answer:hover:not(:disabled) { border-color: var(--primary); }
+    .answer.correct { border-color: #31a77d; background: color-mix(in srgb, #31a77d 13%, var(--surface)); }
+    .answer.wrong { border-color: #dd6b6b; background: color-mix(in srgb, #dd6b6b 12%, var(--surface)); }
+    .quiz-feedback { min-height: 26px; margin: 10px 0 0; color: var(--primary); font-weight: 700; font-size: 14px; }
+    .next-button { padding: 9px 16px; border: 0; border-radius: 11px; background: var(--primary); color: white; font-weight: 700; }
+    .next-button:disabled { opacity: .45; cursor: not-allowed; }
+    footer { margin-top: 40px; padding: 20px 0 28px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 13px; }
+    dialog { width: min(400px, calc(100% - 32px)); padding: 24px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgba(9, 24, 31, .48); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; }
+    .dialog-head h2 { margin: 0; font-size: 20px; }
+    .close-button { border: 0; background: transparent; color: var(--muted); font-size: 24px; }
+    .profile-form label { display: block; margin: 14px 0 6px; font-size: 14px; }
+    .profile-form input { width: 100%; padding: 11px 12px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+    .profile-form button { margin-top: 15px; width: 100%; }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 26px, 540px); }
+      .topbar-inner { height: 66px; gap: 8px; }
+      .brand { flex: 1 1 auto; gap: 8px; font-size: 15px; }
+      .brand-mark { flex: 0 0 38px; width: 38px; height: 38px; }
+      .top-actions { gap: 6px; }
+      .theme-label { display: none; }
+      .icon-button { display: grid; place-items: center; width: 42px; padding: 7px; }
+      .outline-button { padding: 7px 9px; font-size: 13px; }
+      .account-button #accountLabel { max-width: 76px; }
+      .hero { min-height: 270px; padding: 30px 24px; border-radius: 22px; }
+      .hero:after { left: 0; font-size: 145px; }
+      .unit-grid, .answers { grid-template-columns: 1fr; }
+      .quiz-filters { align-items: stretch; flex-direction: column; }
+      .quiz-filters label { justify-content: space-between; }
+      .quiz-filters select { flex: 1; }
+      .content-panel, .quiz-box { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" aria-label="لغتي، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">ق</span>
+        <span>لغتي <span style="color:var(--primary)">·</span> تعلّم العربية</span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="تبديل الوضع">🌙 <span class="theme-label">الوضع الداكن</span></button>
+        <button class="outline-button account-button" id="accountButton" type="button"><span aria-hidden="true">👤</span> <span id="accountLabel">الحساب</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="welcomeTitle">
+      <div class="hero-copy">
+        <span class="eyebrow">📚 الصف السادس · السنة الدراسية كاملة</span>
+        <h1 id="welcomeTitle">منهاج اللغة العربية وأسئلته بين يديك</h1>
+        <p>راجع وحدات الفصلين، واختر أسئلة تدريبية تقيس فهمك للقراءة والقواعد والكتابة.</p>
+        <button class="hero-button" type="button" onclick="document.getElementById('questionBank').scrollIntoView({behavior:'smooth'})">ابدأ المراجعة ←</button>
+      </div>
+    </section>
+
+    <section class="content-panel curriculum-panel" id="curriculum" aria-labelledby="curriculumTitle">
+      <h2 id="curriculumTitle">🗂️ منهاج اللغة العربية للسنة كاملة</h2>
+      <p class="source-note">الوحدات مستندة إلى فهرس كتابَي اللغة العربية للصف السادس المنشورين لدى <a href="https://nccd.gov.jo/ar/pages/TextBooksGrade/73" target="_blank" rel="noopener noreferrer">المركز الوطني لتطوير المناهج الأردني</a>. طبعة الفصل الأول المنشورة 2026–2027، وطبعة الفصل الثاني المتاحة في صفحة المركز 2025.</p>
+      <div class="semester-filters" role="group" aria-label="تصفية وحدات المنهاج">
+        <button class="semester-filter" type="button" data-semester-view="all" aria-pressed="true">السنة كاملة</button>
+        <button class="semester-filter" type="button" data-semester-view="first" aria-pressed="false">الفصل الأول</button>
+        <button class="semester-filter" type="button" data-semester-view="second" aria-pressed="false">الفصل الثاني</button>
+      </div>
+      <div class="unit-grid" id="unitGrid"></div>
+    </section>
+
+    <section class="quiz" id="questionBank" aria-labelledby="quizTitle">
+      <div class="quiz-box">
+        <div class="quiz-top">
+          <h2 id="quizTitle">🧠 بنك أسئلة السنة الدراسية</h2>
+          <span class="question-count" id="questionCount"></span>
+        </div>
+        <p class="panel-intro">٣٠ سؤالًا تدريبيًا من إعداد التطبيق، موزّعة على وحدات الفصلين، وليست أسئلة امتحان رسمية.</p>
+        <div class="quiz-filters">
+          <label for="quizSemester">الفصل
+            <select id="quizSemester">
+              <option value="all">السنة كاملة</option>
+              <option value="first">الفصل الأول</option>
+              <option value="second">الفصل الثاني</option>
+            </select>
+          </label>
+          <label for="quizUnit">الوحدة
+            <select id="quizUnit"><option value="all">كل الوحدات</option></select>
+          </label>
+        </div>
+        <div class="quiz-status">
+          <span id="questionUnit"></span>
+          <span id="questionProgress"></span>
+          <span id="scoreDisplay">الإجابات الصحيحة: ٠</span>
+        </div>
+        <p class="question" id="questionText"></p>
+        <div class="answers" id="answerList"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+        <button class="next-button" id="nextQuestion" type="button" disabled>السؤال التالي ←</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      لغتي · مساحة تعليمية لمراجعة اللغة العربية · الصف السادس — الفصلان الأول والثاني<br>
+      حقوق الطباعة والنشر مملوكة لجود عماد محمد ابو حمام<br>
+      عمل لصالح المعلم احمد ابو مقيبل © 2026
+    </div>
+  </footer>
+
+  <dialog id="accountDialog" aria-labelledby="accountTitle">
+    <div class="dialog-head">
+      <h2 id="accountTitle">حساب الطالب</h2>
+      <button class="close-button" id="closeDialog" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <p class="panel-intro">اكتب اسمك ليظهر على هذه الصفحة. لا يتطلب ذلك إنشاء حساب.</p>
+    <form class="profile-form" id="profileForm">
+      <label for="studentName">اسم الطالب</label>
+      <input id="studentName" name="studentName" maxlength="40" autocomplete="name" placeholder="مثال: أحمد">
+      <button class="next-button" type="submit">حفظ الاسم</button>
+    </form>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const accountDialog = document.getElementById('accountDialog');
+    const accountLabel = document.getElementById('accountLabel');
+    const quizSemester = document.getElementById('quizSemester');
+    const quizUnit = document.getElementById('quizUnit');
+    const units = [
+      { id: 1, semester: 'first', title: 'قصص فيها عبرة', focus: 'القصة وفهم المقروء · الاسم من حيث العدد والجمع' },
+      { id: 2, semester: 'first', title: 'أردن أنت الهوى', focus: 'الوصف والتعبير عن الوطن · كان وأخواتها' },
+      { id: 3, semester: 'first', title: 'في الفضاء', focus: 'النص المعلوماتي والتلخيص · المعارف' },
+      { id: 4, semester: 'first', title: 'من جواهر الأدب', focus: 'السيرة والحكمة والشعر · الأعداد المركبة' },
+      { id: 5, semester: 'first', title: 'صحتنا مسؤوليتنا', focus: 'المقال العلمي والصحة · مصادر الأفعال الثلاثية' },
+      { id: 6, semester: 'second', title: 'أخلاقنا ترتقي', focus: 'الأمانة والسرد · الفعل المجرد والمزيد' },
+      { id: 7, semester: 'second', title: 'العربية راية يا وطني', focus: 'اللغة والوطن · اسم الفاعل والهمزة المتطرفة' },
+      { id: 8, semester: 'second', title: 'بيئتنا أمانة في أعناقنا', focus: 'الحوار والمقال البيئي · المضارع الصحيح الآخر' },
+      { id: 9, semester: 'second', title: 'من الأدب العالمي', focus: 'القصة والتلخيص · ألف التثنية بعد الهمزة واسم المفعول' },
+      { id: 10, semester: 'second', title: 'من النثر العربي', focus: 'العرض الشفوي والنثر · همزة ابن ومراجعة لغوية' }
+    ];
+    const questions = [
+      { unit: 1, text: 'أيّ الكلمات الآتية جمع تكسير؟', choices: ['الطالبان', 'الطالبات', 'الطلاب', 'طالب'], correct: 2, note: '«الطلاب» جمع تكسير لكلمة «طالب».' },
+      { unit: 1, text: 'ما مثنى كلمة «قصة»؟', choices: ['قصص', 'قصتان', 'قاصّ', 'قصاصات'], correct: 1, note: 'مثنى «قصة» هو «قصتان» في حالة الرفع.' },
+      { unit: 1, text: 'ما الترتيب الأنسب لأحداث قصة مترابطة؟', choices: ['خاتمة ثم بداية ثم أحداث', 'بداية ثم أحداث ثم خاتمة', 'أحداث ثم خاتمة ثم بداية', 'وصف فقط بلا أحداث'], correct: 1, note: 'تُبنى القصة عادةً ببداية، ثم أحداث، ثم خاتمة.' },
+      { unit: 2, text: 'في جملة «كان الجوُّ معتدلًا»، ما خبر كان؟', choices: ['كان', 'الجوُّ', 'معتدلًا', 'الجملة'], correct: 2, note: '«معتدلًا» خبر كان منصوب.' },
+      { unit: 2, text: 'أيّ جملة تصلح لوصف مكان؟', choices: ['أحبّ الأماكن الجميلة.', 'تتوسط القلعة ساحةً واسعةً تحيط بها الأشجار.', 'ذهبتُ إلى هناك أمس.', 'المكان مهمّ للجميع.'], correct: 1, note: 'الجملة الثانية تصف المكان بتفاصيل واضحة.' },
+      { unit: 2, text: 'ماذا تفعل كان وأخواتها عند دخولها على الجملة الاسمية؟', choices: ['ترفع الاسم وتنصب الخبر', 'تنصب الاسم وترفع الخبر', 'تجزم الفعلين', 'لا تغيّر إعراب المبتدأ والخبر'], correct: 0, note: 'ترفع كان وأخواتها الاسم، وتنصب الخبر.' },
+      { unit: 3, text: 'أيّ الكلمات الآتية معرفة بـ«ال»؟', choices: ['كوكب', 'فضاء', 'الكوكب', 'نجمة'], correct: 2, note: '«الكوكب» معرفة لدخول «ال» عليها.' },
+      { unit: 3, text: 'ما أفضل طريقة لتلخيص تقرير عن رحلة فضائية؟', choices: ['نسخ كل جمله كما هي', 'ذكر الفكرة الرئيسة وأهم المعلومات بإيجاز', 'إضافة أحداث لم ترد فيه', 'ذكر عنوانه فقط'], correct: 1, note: 'يلخّص القارئ الأفكار الرئيسة دون نسخ النص أو إضافة معلومات.' },
+      { unit: 3, text: 'ما السلوك الذي يساعد على فهم نص مسموع؟', choices: ['مقاطعة المتحدث', 'الانشغال بأمر آخر', 'الإصغاء وتحديد الأفكار الرئيسة', 'تكرار آخر كلمة فقط'], correct: 2, note: 'الإصغاء والتركيز على الأفكار الرئيسة يدعمان الفهم.' },
+      { unit: 4, text: 'أيّ الأعداد الآتية من الأعداد المركبة؟', choices: ['عشرة', 'خمسة عشر', 'مئة', 'ثلاثون'], correct: 1, note: '«خمسة عشر» عدد مركب من الأعداد 11–19.' },
+      { unit: 4, text: 'ما الغرض الرئيس من كتابة سيرة شخصية؟', choices: ['عرض حياة شخص ومحطات من إنجازاته', 'شرح خطوات تجربة', 'وصف مكان خيالي فقط', 'سرد تعليمات لعبة'], correct: 0, note: 'تعرض السيرة حياة شخص وأبرز محطاتها.' },
+      { unit: 4, text: 'أيّ سمة ترتبط غالبًا بالنص الشعري؟', choices: ['الأبيات والإيقاع والصور', 'الجداول والتعليمات', 'الخطوات المرقمة فقط', 'الأسئلة والأجوبة فقط'], correct: 0, note: 'يتميّز الشعر بالأبيات والإيقاع والصور الفنية.' },
+      { unit: 5, text: 'ما مصدر الفعل الثلاثي «نام»؟', choices: ['نائم', 'نوم', 'منامًاة', 'استنام'], correct: 1, note: 'مصدر الفعل «نام» هو «نوم».' },
+      { unit: 5, text: 'أيّ عادة تدعم صحة الطالب؟', choices: ['السهر الطويل يوميًا', 'تنظيم النوم والغذاء والنشاط', 'إهمال شرب الماء', 'ترك الحركة طوال اليوم'], correct: 1, note: 'تنظيم النوم والغذاء والنشاط من العادات الصحية.' },
+      { unit: 5, text: 'ما التسلسل المنطقي لمقال علمي قصير؟', choices: ['عنوان ثم مقدمة ثم معلومات ثم خاتمة', 'خاتمة ثم عنوان فقط', 'صور بلا شرح', 'أفكار مبعثرة بلا ترتيب'], correct: 0, note: 'يساعد العنوان والمقدمة والعرض والخاتمة على تنظيم المقال.' },
+      { unit: 6, text: 'أيّ الأفعال الآتية مجرد؟', choices: ['استغفر', 'انطلق', 'كتب', 'تعلّم'], correct: 2, note: '«كتب» فعل ثلاثي مجرد، أما الخيارات الأخرى ففيها حروف زائدة.' },
+      { unit: 6, text: 'أيّ الأفعال الآتية مزيد بحروف؟', choices: ['جلس', 'فهم', 'استخرج', 'كتب'], correct: 2, note: '«استخرج» مزيد على الجذر «خرج» بحروف.' },
+      { unit: 6, text: 'وجدتَ أمانةً في ساحة المدرسة، ما التصرف الصحيح؟', choices: ['الاحتفاظ بها', 'إخفاؤها', 'تسليمها إلى المعلم للبحث عن صاحبها', 'تركها في مكانها'], correct: 2, note: 'حفظ الأمانة وتسليمها للمسؤول سلوك أمين.' },
+      { unit: 7, text: 'ما اسم الفاعل من الفعل «حفظ»؟', choices: ['محفوظ', 'حافظ', 'حفظ', 'حفيظ'], correct: 1, note: 'اسم الفاعل من الفعل الثلاثي «حفظ» هو «حافظ».' },
+      { unit: 7, text: 'أيّ كتابة صحيحة عند تنوين «سماء» بالفتح؟', choices: ['سماءً', 'سماءاً', 'سمائاً', 'سماءٌ'], correct: 0, note: 'تكتب «سماءً» بتنوين الفتح على الهمزة دون إضافة ألف بعدها.' },
+      { unit: 7, text: 'أيّ تصرف يعبّر عن الاعتزاز بالوطن؟', choices: ['المحافظة على الممتلكات العامة', 'إتلاف مقاعد المدرسة', 'ترك النفايات في الحديقة', 'إهمال النظام'], correct: 0, note: 'المحافظة على الممتلكات العامة صورة من المسؤولية تجاه الوطن.' },
+      { unit: 8, text: 'اختر ضبط الفعل بعد «لم»: «لم ___ الطالبُ الماءَ»', choices: ['يهدرُ', 'يهدرَ', 'يهدرْ', 'يهدران'], correct: 2, note: '«لم» تجزم الفعل المضارع، وعلامة جزمه السكون هنا.' },
+      { unit: 8, text: 'أيّ عمل يساعد على حماية البيئة؟', choices: ['ترك الصنبور مفتوحًا', 'فرز النفايات وترشيد الماء', 'حرق المخلفات قرب البيوت', 'إلقاء الورق في الشارع'], correct: 1, note: 'فرز النفايات وترشيد الماء من السلوكيات البيئية المفيدة.' },
+      { unit: 8, text: 'ما علامة الترقيم الأنسب في نهاية «ما أجمل الأشجار»؟', choices: ['الفاصلة (،)', 'النقطة (.)', 'علامة التعجب (!)', 'علامة الاستفهام (؟)'], correct: 2, note: 'تدل علامة التعجب على الانفعال أو الإعجاب.' },
+      { unit: 9, text: 'ما اسم المفعول من الفعل «فتح»؟', choices: ['فاتح', 'مفتوح', 'مفتاح', 'فتح'], correct: 1, note: 'اسم المفعول من «فتح» هو «مفتوح».' },
+      { unit: 9, text: 'ما العنصر الذي يقدّم المشكلة أو الحدث المحوري في القصة؟', choices: ['العقدة', 'العنوان وحده', 'اسم الكاتب', 'قائمة المصادر'], correct: 0, note: 'تتمحور العقدة حول المشكلة أو الحدث الرئيس في القصة.' },
+      { unit: 9, text: 'ما فائدة قراءة الأدب من ثقافات مختلفة؟', choices: ['التعرّف إلى تجارب وقيم إنسانية متنوعة', 'إلغاء ثقافتنا', 'حفظ أسماء المؤلفين فقط', 'تجنّب فهم الشخصيات'], correct: 0, note: 'تعرّفنا الآداب المختلفة إلى تجارب وقيم إنسانية متنوعة.' },
+      { unit: 10, text: 'أيّ جملة كُتبت فيها «ابن» على الصورة الصحيحة؟', choices: ['زار خالد ابن الوليد المدينة.', 'زار خالد بن الوليد المدينة.', 'زار خالد إبن الوليد المدينة.', 'زار خالد إبنُ الوليد المدينة.'], correct: 1, note: 'تحذف همزة «ابن» إذا وقعت بين علمين وكان الثاني أبًا للأول.' },
+      { unit: 10, text: 'ما الذي يميّز النثر عن الشعر غالبًا؟', choices: ['لا يلتزم عادةً وزن الشعر وقافيته', 'يكتب دائمًا في أبيات متساوية', 'لا يتضمن أفكارًا', 'يقتصر على الحوار'], correct: 0, note: 'النثر لا يلتزم عادةً بنظام الوزن والقافية الشعري.' },
+      { unit: 10, text: 'ماذا تتضمن الخاطرة عن رحلة؟', choices: ['انطباعات الكاتب وملاحظاته', 'أرقامًا بلا سياق', 'قواعد لعبة فقط', 'قائمة كلمات غير مترابطة'], correct: 0, note: 'تعبر الخاطرة عن انطباعات الكاتب وملاحظاته حول التجربة.' }
+    ];
+    let questionIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      themeToggle.innerHTML = dark ? '☀️ <span class="theme-label">الوضع الفاتح</span>' : '🌙 <span class="theme-label">الوضع الداكن</span>';
+      themeToggle.setAttribute('aria-label', dark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن');
+      try { localStorage.setItem('lughaty-theme', theme); } catch (error) { /* التبديل يعمل حتى دون تخزين محلي. */ }
+    }
+    try { setTheme(localStorage.getItem('lughaty-theme') === 'dark' ? 'dark' : 'light'); } catch (error) { setTheme('light'); }
+    themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+    document.getElementById('accountButton').addEventListener('click', () => {
+      const savedName = localStorage.getItem('lughaty-student-name') || '';
+      document.getElementById('studentName').value = savedName;
+      accountDialog.showModal();
+    });
+    document.getElementById('closeDialog').addEventListener('click', () => accountDialog.close());
+    document.getElementById('profileForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      if (name) {
+        try { localStorage.setItem('lughaty-student-name', name); } catch (error) { /* حفظ الاسم اختياري. */ }
+        accountLabel.textContent = name;
+        accountDialog.close();
+      }
+    });
+    try {
+      const savedName = localStorage.getItem('lughaty-student-name');
+      if (savedName) accountLabel.textContent = savedName;
+    } catch (error) { /* يبقى الحساب متاحًا دون تخزين محلي. */ }
+
+    const unitGrid = document.getElementById('unitGrid');
+    let curriculumFilter = 'all';
+    const arabicNumber = value => new Intl.NumberFormat('ar').format(value);
+    const formatQuestionCount = count => {
+      if (count === 1) return 'سؤال واحد';
+      if (count === 2) return 'سؤالان';
+      if (count >= 3 && count <= 10) return `${arabicNumber(count)} أسئلة`;
+      return `${arabicNumber(count)} سؤالًا`;
+    };
+
+    function filteredUnits(semester) {
+      return units.filter(unit => semester === 'all' || unit.semester === semester);
+    }
+
+    function renderUnits() {
+      unitGrid.replaceChildren();
+      filteredUnits(curriculumFilter).forEach(unit => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'unit-card';
+        const header = document.createElement('span');
+        header.className = 'unit-card-top';
+        const title = document.createElement('strong');
+        title.textContent = `الوحدة ${arabicNumber(unit.id)}: ${unit.title}`;
+        const badge = document.createElement('span');
+        badge.className = 'unit-badge';
+        badge.textContent = unit.semester === 'first' ? 'الفصل الأول' : 'الفصل الثاني';
+        const focus = document.createElement('small');
+        focus.textContent = unit.focus;
+        header.append(title, badge);
+        button.append(header, focus);
+        button.addEventListener('click', () => {
+          setSemester(unit.semester);
+          quizUnit.value = String(unit.id);
+          resetQuiz();
+          document.getElementById('questionBank').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        unitGrid.append(button);
+      });
+    }
+
+    function updateUnitOptions() {
+      quizUnit.replaceChildren(new Option('كل الوحدات', 'all'));
+      filteredUnits(quizSemester.value).forEach(unit => {
+        quizUnit.add(new Option(`الوحدة ${arabicNumber(unit.id)}: ${unit.title}`, String(unit.id)));
+      });
+    }
+
+    function filteredQuestions() {
+      const semester = quizSemester.value;
+      const unitId = quizUnit.value;
+      return questions.filter(question => {
+        const unit = units.find(item => item.id === question.unit);
+        return (semester === 'all' || unit.semester === semester) &&
+          (unitId === 'all' || question.unit === Number(unitId));
+      });
+    }
+
+    function renderQuestion() {
+      const activeQuestions = filteredQuestions();
+      const questionCount = document.getElementById('questionCount');
+      const questionProgress = document.getElementById('questionProgress');
+      const questionUnit = document.getElementById('questionUnit');
+      const scoreDisplay = document.getElementById('scoreDisplay');
+      const nextButton = document.getElementById('nextQuestion');
+      const answerList = document.getElementById('answerList');
+      const current = activeQuestions[questionIndex];
+      const unit = units.find(item => item.id === current.unit);
+      questionCount.textContent = formatQuestionCount(activeQuestions.length);
+      questionUnit.textContent = `الوحدة ${arabicNumber(unit.id)}: ${unit.title}`;
+      questionProgress.textContent = `السؤال ${arabicNumber(questionIndex + 1)} من ${arabicNumber(activeQuestions.length)}`;
+      scoreDisplay.textContent = `الإجابات الصحيحة: ${arabicNumber(score)}`;
+      document.getElementById('questionText').textContent = current.text;
+      document.getElementById('quizFeedback').textContent = '';
+      nextButton.disabled = true;
+      nextButton.textContent = questionIndex === activeQuestions.length - 1 ? 'إعادة الجولة ↻' : 'السؤال التالي ←';
+      answered = false;
+      answerList.replaceChildren();
+      current.choices.forEach((choice, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'answer';
+        button.textContent = choice;
+        button.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const correct = index === current.correct;
+          button.classList.add(correct ? 'correct' : 'wrong');
+          if (!correct) answerList.children[current.correct].classList.add('correct');
+          if (correct) score += 1;
+          document.getElementById('quizFeedback').textContent = (correct ? 'أحسنت! ' : 'حاول مرة أخرى. ') + current.note;
+          scoreDisplay.textContent = `الإجابات الصحيحة: ${arabicNumber(score)}`;
+          answerList.querySelectorAll('button').forEach(answer => { answer.disabled = true; });
+          nextButton.disabled = false;
+        });
+        answerList.append(button);
+      });
+    }
+
+    function resetQuiz() {
+      questionIndex = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    function setSemester(semester) {
+      curriculumFilter = semester;
+      quizSemester.value = semester;
+      document.querySelectorAll('[data-semester-view]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.semesterView === semester));
+      });
+      updateUnitOptions();
+      renderUnits();
+      resetQuiz();
+    }
+
+    document.querySelectorAll('[data-semester-view]').forEach(button => {
+      button.addEventListener('click', () => setSemester(button.dataset.semesterView));
+    });
+    quizSemester.addEventListener('change', () => setSemester(quizSemester.value));
+    quizUnit.addEventListener('change', resetQuiz);
+    document.getElementById('nextQuestion').addEventListener('click', () => {
+      const activeQuestions = filteredQuestions();
+      if (questionIndex === activeQuestions.length - 1) {
+        questionIndex = 0;
+        score = 0;
+      } else {
+        questionIndex += 1;
+      }
+      renderQuestion();
+    });
+    updateUnitOptions();
+    renderUnits();
+    renderQuestion();
+  </script>
+</body>
+</html>
